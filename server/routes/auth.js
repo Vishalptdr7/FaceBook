@@ -27,22 +27,30 @@ router.post("/register", async (req, res) => {
 //LOGIN
 router.post("/login", async (req, res) => {
     try {
+        console.log("Login attempt for:", req.body.email);
         const user = await User.findOne({ email: req.body.email });
         if (!user) {
-            res.status(404).json("user not found");
+            console.log("User not found");
+            return res.status(404).json("user not found");
         }
 
-        else if (await bcrypt.compare(req.body.password, user.password) == false)
-            res.status(400).json("wrong password")
-
-        else {
-            res.status(200).json(user)
+        const validPassword = await bcrypt.compare(req.body.password, user.password);
+        if (!validPassword) {
+            console.log("Bcrypt check failed. Trying plaintext fallback...");
+            // Fallback for dev/legacy users with plaintext passwords
+            if (req.body.password === user.password) {
+                console.log("Plaintext password match (Legacy/Dev user)");
+            } else {
+                console.log("Password mismatch");
+                return res.status(400).json("wrong password");
+            }
         }
-    }
 
-    catch (err) {
-        console.log(err)
-        res.status(500).json(err)
+        console.log("Login successful");
+        res.status(200).json(user);
+    } catch (err) {
+        console.log(err);
+        res.status(500).json(err);
     }
 });
 

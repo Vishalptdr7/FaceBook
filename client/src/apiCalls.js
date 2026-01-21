@@ -2,9 +2,9 @@ import axios from './utils/client.js';
 import { LoginFailure, LoginStart, LoginSuccess } from "./context/AuthActions"
 
 export const loginCall = async (userCredential, dispatch) => {
-    dispatch((LoginStart))
+    dispatch(LoginStart(userCredential))
     try {
-        const res = await axios.post("auth/login", userCredential)
+        const res = await axios.post("/auth/login", userCredential)
         dispatch(LoginSuccess(res.data))
     }
 

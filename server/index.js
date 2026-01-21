@@ -21,7 +21,7 @@ app.use("/images", express.static(path.join(__dirname, "public/images")));
 console.log(mongoose.connection.readyState);
 app.use(cors());
 app.use(express.json());
-app.use(helmet());
+app.use(helmet({ contentSecurityPolicy: false }));
 app.use(morgan("common"));
 
 const storage = multer.diskStorage({
@@ -51,6 +51,8 @@ app.use("/api/posts", postRoute);
 app.get("/", (req, res) => {
     res.send("Welcome to homepage")
 })
-app.listen(process.env.PORT || 8800, () => {
-    console.log("Backend Server initiated")
-})
+app.listen(process.env.PORT || 5000, () => {
+    console.log(
+        "Backend Server initiated and run on port : " + (process.env.PORT || 3000),
+    );
+});

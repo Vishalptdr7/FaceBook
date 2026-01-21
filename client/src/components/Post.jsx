@@ -1,7 +1,7 @@
 import React, { useContext, useEffect, useState } from 'react';
 import styles from "../styles/post.module.css";
 import { MoreVert } from "@material-ui/icons";
-import axios from 'axios';
+import axios from '../utils/client.js';
 import likeIcon from "../assets/likeIcon.png";   // 14:27 changed into `${PF}likeIcon.png` down, but did not work
 import heartIcon from "../assets/heartIcon.png";  // 14:27 changed into `${PF}heartIcon.png` down, but did not work
 //import {format} from "timeago.js"
